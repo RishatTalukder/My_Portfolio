@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 
 import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
@@ -9,6 +9,9 @@ import { SectionWrapper } from "../hoc";
 
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
+
+const WebClassifier = lazy(() => import("./WebClassifier"));
+
 const ProjectCard = ({
   index,
   name,
@@ -78,6 +81,11 @@ const Works = () => {
           can find them on my github profile.
         </motion.p>
       </div>
+
+      <Suspense fallback={null}>
+        <WebClassifier />
+      </Suspense>
+
       <div className="mt-20 flex flex-wrap gap-7">
         {projects.map((project, index) => (
           <ProjectCard key={`project-${index}`} {...project} />
