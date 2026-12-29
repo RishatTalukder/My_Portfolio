@@ -103,6 +103,11 @@ const WebClassifier = () => {
                       justifyContent: 'center',
                       alignItems: 'center',
                       overflow: 'hidden',
+                      width: '100%',
+                      maxWidth: '304px',
+                      aspectRatio: '1',
+                      margin: '0 auto',
+                      boxSizing: 'border-box',
                     }}
                   >
                     <DrawingCanvas ref={canvasRef} onDraw={predict} />

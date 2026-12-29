@@ -80,16 +80,13 @@ export async function predictDigit(canvas: HTMLCanvasElement): Promise<DigitPred
     if (scores.data[i] > scores.data[digit]) digit = i
   }
 
-  const maxScore = scores.data[digit]
-  const exponentials = Array.from(scores.data, (score) => Math.exp(score - maxScore))
-  const total = exponentials.reduce((sum, score) => sum + score, 0)
-  const probabilities = exponentials
-    .map((score, predictedDigit) => ({ digit: predictedDigit, probability: score / total }))
+  const probabilities = Array.from(scores.data)
+    .map((probability, predictedDigit) => ({ digit: predictedDigit, probability }))
     .sort((a, b) => b.probability - a.probability)
 
   return {
     digit,
-    confidence: probabilities.find((item) => item.digit === digit)?.probability ?? 0,
+    confidence: scores.data[digit],
     probabilities: probabilities.slice(0, 5),
   }
 }

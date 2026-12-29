@@ -104,6 +104,7 @@ const DrawingCanvas = forwardRef<DrawingCanvasHandle, DrawingCanvasProps>(({ onD
       onTouchEnd={stopDrawing}
       style={{
         width: '100%',
+        height: 'auto',
         maxWidth: `${CANVAS_SIZE}px`,
         aspectRatio: '1',
         cursor: 'crosshair',
