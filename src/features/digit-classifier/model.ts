@@ -7,6 +7,7 @@ const CLASS_COUNT = 10
 export interface DigitPrediction {
   digit: number
   confidence: number
+  probabilities: Array<{ digit: number; probability: number }>
 }
 
 ort.env.wasm.numThreads = 1
@@ -79,5 +80,16 @@ export async function predictDigit(canvas: HTMLCanvasElement): Promise<DigitPred
     if (scores.data[i] > scores.data[digit]) digit = i
   }
 
-  return { digit, confidence: scores.data[digit] }
+  const maxScore = scores.data[digit]
+  const exponentials = Array.from(scores.data, (score) => Math.exp(score - maxScore))
+  const total = exponentials.reduce((sum, score) => sum + score, 0)
+  const probabilities = exponentials
+    .map((score, predictedDigit) => ({ digit: predictedDigit, probability: score / total }))
+    .sort((a, b) => b.probability - a.probability)
+
+  return {
+    digit,
+    confidence: probabilities.find((item) => item.digit === digit)?.probability ?? 0,
+    probabilities: probabilities.slice(0, 5),
+  }
 }

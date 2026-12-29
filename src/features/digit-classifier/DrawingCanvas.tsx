@@ -1,16 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
 interface DrawingCanvasProps {
   onDraw: (canvas: HTMLCanvasElement) => void
-  onClear: () => void
 }
 
 type DrawingEvent = React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>
 
+export interface DrawingCanvasHandle {
+  clear: () => void
+}
+
 const CANVAS_SIZE = 280
 const STROKE_WIDTH = 16
 
-const DrawingCanvas = ({ onDraw, onClear }: DrawingCanvasProps) => {
+const DrawingCanvas = forwardRef<DrawingCanvasHandle, DrawingCanvasProps>(({ onDraw }, ref) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const contextRef = useRef<CanvasRenderingContext2D | null>(null)
   const [isDrawing, setIsDrawing] = useState(false)
@@ -25,7 +28,7 @@ const DrawingCanvas = ({ onDraw, onClear }: DrawingCanvasProps) => {
     const context = canvas.getContext('2d', { willReadFrequently: true })
     if (!context) return
 
-    context.fillStyle = 'black'
+    context.fillStyle = '#050816'
     context.fillRect(0, 0, canvas.width, canvas.height)
     context.lineCap = 'round'
     context.lineJoin = 'round'
@@ -33,6 +36,16 @@ const DrawingCanvas = ({ onDraw, onClear }: DrawingCanvasProps) => {
     context.lineWidth = STROKE_WIDTH
     contextRef.current = context
   }, [])
+
+  useImperativeHandle(ref, () => ({
+    clear: () => {
+      const canvas = canvasRef.current
+      const context = contextRef.current
+      if (!canvas || !context) return
+      context.fillStyle = '#050816'
+      context.fillRect(0, 0, canvas.width, canvas.height)
+    },
+  }), [])
 
   const getCoordinates = (event: DrawingEvent) => {
     const canvas = canvasRef.current
@@ -78,40 +91,30 @@ const DrawingCanvas = ({ onDraw, onClear }: DrawingCanvasProps) => {
     setIsDrawing(false)
   }
 
-  const clearCanvas = () => {
-    const canvas = canvasRef.current
-    const context = contextRef.current
-    if (!canvas || !context) return
-
-    context.fillStyle = 'black'
-    context.fillRect(0, 0, canvas.width, canvas.height)
-    onClear()
-  }
-
   return (
-    <>
-      <div style={{ display: 'inline-block', border: '2px solid #333', borderRadius: '8px', overflow: 'hidden' }}>
-        <canvas
-          ref={canvasRef}
-          aria-label="Drawing canvas"
-          onMouseDown={startDrawing}
-          onMouseMove={draw}
-          onMouseUp={stopDrawing}
-          onMouseLeave={stopDrawing}
-          onTouchStart={startDrawing}
-          onTouchMove={draw}
-          onTouchEnd={stopDrawing}
-          style={{ cursor: 'crosshair', display: 'block', touchAction: 'none' }}
-        />
-      </div>
-
-      <div style={{ margin: '15px' }}>
-        <button onClick={clearCanvas} style={{ padding: '10px 20px', fontSize: '16px', cursor: 'pointer' }}>
-          Clear Canvas
-        </button>
-      </div>
-    </>
+    <canvas
+      ref={canvasRef}
+      aria-label="Drawing canvas"
+      onMouseDown={startDrawing}
+      onMouseMove={draw}
+      onMouseUp={stopDrawing}
+      onMouseLeave={stopDrawing}
+      onTouchStart={startDrawing}
+      onTouchMove={draw}
+      onTouchEnd={stopDrawing}
+      style={{
+        width: '100%',
+        maxWidth: `${CANVAS_SIZE}px`,
+        aspectRatio: '1',
+        cursor: 'crosshair',
+        display: 'block',
+        touchAction: 'none',
+        background: '#050816',
+      }}
+    />
   )
-}
+})
+
+DrawingCanvas.displayName = 'DrawingCanvas'
 
 export default DrawingCanvas
