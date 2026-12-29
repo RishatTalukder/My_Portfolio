@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter } from "react-router-dom";
 
 import {
@@ -14,6 +15,8 @@ import {
 } from "./components";
 import ComputerShowcase from "./components/ComputerShowcase";
 
+const WebClassifier = lazy(() => import("./components/WebClassifier"));
+
 const App = () => {
   return (
     <BrowserRouter>
@@ -23,6 +26,9 @@ const App = () => {
           <Hero />
         </div>
         <ComputerShowcase />
+        <Suspense fallback={null}>
+          <WebClassifier />
+        </Suspense>
         <About />
         <Experience />
         <Tech />

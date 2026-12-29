@@ -1,12 +1,20 @@
 import * as ort from 'onnxruntime-web/wasm'
 
-const MODEL_URL = '/model/trying.onnx'
+const MODEL_URL = `${import.meta.env.BASE_URL}model/trying.onnx`
 const IMAGE_SIZE = 28
 const CLASS_COUNT = 10
 
 export interface DigitPrediction {
   digit: number
   confidence: number
+}
+
+ort.env.wasm.numThreads = 1
+ort.env.wasm.wasmPaths = {
+  wasm: new URL(
+    '../../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm',
+    import.meta.url,
+  ).href,
 }
 
 let modelSessionPromise: Promise<ort.InferenceSession> | null = null
