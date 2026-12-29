@@ -102,16 +102,7 @@ const DrawingCanvas = forwardRef<DrawingCanvasHandle, DrawingCanvasProps>(({ onD
       onTouchStart={startDrawing}
       onTouchMove={draw}
       onTouchEnd={stopDrawing}
-      style={{
-        width: '100%',
-        height: 'auto',
-        maxWidth: `${CANVAS_SIZE}px`,
-        aspectRatio: '1',
-        cursor: 'crosshair',
-        display: 'block',
-        touchAction: 'none',
-        background: '#050816',
-      }}
+      className="block h-auto w-full max-w-[280px] aspect-square touch-none cursor-crosshair bg-primary"
     />
   )
 })

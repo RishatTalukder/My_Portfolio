@@ -66,19 +66,15 @@ const Works = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>My Work</p>
         <h2 className={styles.sectionHeadText}>Projects</h2>
       </motion.div>
 
       <div className="w-full flex">
         <motion.p
-          varients={fadeIn("", "", 0.1, 1)}
+          variants={fadeIn("", "", 0.1, 1)}
           className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
         >
-          Here are some of my projects. This projects show my skills in web
-          development, data science, machine learning and 2D game development. I
-          have also worked on some other projects which are not listed here. You
-          can find them on my github profile.
+          You don't wanna read how great I am at making stuff. But I really want to flex. How to be humble while flexing? I don't know. But I'll try my best.
         </motion.p>
       </div>
 
