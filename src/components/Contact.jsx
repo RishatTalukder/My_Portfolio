@@ -86,25 +86,31 @@ const Contact = () => {
           className="mt-12 flex flex-col gap-8"
           action=""
         >
-          <label htmlFor="" className="flex flex-col gap-2">
+          <label htmlFor="contact-name" className="flex flex-col gap-2">
             <span className="text-white font-medium mb-4">Your Name</span>
             <input
+              id="contact-name"
               type="text"
               name="name"
               value={form.name}
               onChange={handleCange}
               placeholder="What's your name?"
+              required
+              autoComplete="name"
               className="bg-black-100 rounded-2xl p-4 text-white-100 font-semibold outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
             />
           </label>
-          <label htmlFor="" className="flex flex-col gap-2">
+          <label htmlFor="contact-email" className="flex flex-col gap-2">
             <span className="text-white font-medium mb-4">Your Email</span>
             <input
+              id="contact-email"
               type="email"
               name="email"
               value={form.email}
               onChange={handleCange}
               placeholder="What's your email?"
+              required
+              autoComplete="email"
               className="bg-black-100 rounded-2xl p-4 text-white-100 font-semibold outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
             />
           </label>
