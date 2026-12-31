@@ -4,60 +4,109 @@ import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
 
-import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 
 const WebClassifier = lazy(() => import("./WebClassifier"));
 
-const ProjectCard = ({
+const playlists = [
+  {
+    name: "Deep Learning with TensorFlow",
+    description:
+      "A deep-learning playlist covering TensorFlow concepts and practical model-building workflows.",
+    url: "https://www.youtube.com/playlist?list=PLEqtcdZkmHUc",
+    repository:
+      "https://github.com/RishatTalukder/Deep_Learning_With_Tensorflow",
+    thumbnail: "/playlists/deep-learning.jpg",
+    accent: "from-[#56ccf2] to-[#804dee]",
+  },
+  {
+    name: "Machine Learning Course",
+    description:
+      "A machine-learning playlist with lessons for building a stronger foundation in ML.",
+    url: "https://www.youtube.com/playlist?list=PLvT67qI_dN-LtPXrhQQ98C3e5pmD1Pf7D",
+    repository:
+      "https://github.com/RishatTalukder/Machine-Learning-Zero-to-Hero",
+    thumbnail: "/playlists/machine-learning.jpg",
+    accent: "from-[#804dee] to-[#ec008c]",
+  },
+  {
+    name: "React Series",
+    description:
+      "A React playlist exploring modern components, application structure, and frontend development.",
+    url: "https://www.youtube.com/playlist?list=PLvT67qI_dN-LPi-_6sTrxdqdKvMGeEh8N",
+    repository: "https://github.com/RishatTalukder/learning_react",
+    thumbnail: "/playlists/react.jpg",
+    accent: "from-[#11998e] to-[#56ccf2]",
+  },
+];
+
+const PlaylistCard = ({
   index,
   name,
   description,
-  tags,
-  image,
-  source_code_link,
+  url,
+  repository,
+  thumbnail,
+  accent,
 }) => (
-  <motion.div variants={fadeIn("left", "spring", 0.5 * index, 1)}>
+  <motion.div variants={fadeIn("up", "spring", 0.15 * index, 0.8)}>
     <Tilt
-      options={{
-        max: 45,
-        scale: 1,
-        speed: 450,
-      }}
-      className="bg-tertiary py-5 rounded-2xl  sm:w-[360px] w-full"
+      options={{ max: 18, scale: 1.02, speed: 450 }}
+      className="h-full rounded-2xl border border-white/10 bg-tertiary p-5 shadow-card"
     >
-      <div className="relative w-full h-[230px]">
-        <img
-          src={image}
-          alt={name}
-          className="w-full h-full object-cover rounded-2xl px-2"
-        />
-
-        <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Open ${name} YouTube playlist`}
+        className="group block"
+      >
+        <div className="relative h-[210px] overflow-hidden rounded-2xl bg-tertiary">
+          <img
+            src={thumbnail}
+            alt={`${name} YouTube playlist thumbnail`}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/5" />
           <div
-            onClick={() => window.open(source_code_link, "_blank")}
-            className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-          >
-            <img src={github} alt="github" className="w-6 h-6 object-contain" />
+            className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent}`}
+            aria-hidden="true"
+          />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black/55 text-white shadow-xl backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="ml-1 h-8 w-8 fill-current"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            </div>
           </div>
+          <span className="absolute bottom-4 right-4 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-[12px] font-medium text-white backdrop-blur-sm">
+            YouTube playlist
+          </span>
         </div>
-      </div>
 
-      <div className="p-2 mt-5">
-        <h3 className="text-white font-bold text-[24px]">{name}</h3>
-        <p className="mt-2 text-secondary text-[14px] ">{description}</p>
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <p key={tag.name} className={`text-[14px] ${tag.color}`}>
-            #{tag.name}
-          </p>
-        ))}
-      </div>
+        <div className="mt-5">
+          <h3 className="text-[24px] font-bold text-white">{name}</h3>
+          <p className="mt-2 text-[14px] leading-6 text-secondary">{description}</p>
+        </div>
+      </a>
+      <a
+        href={repository}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Open ${name} GitHub repository`}
+        className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-3 py-2 text-[13px] font-medium text-[#dfd9ff] transition-colors hover:border-[#804dee] hover:text-white"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+          <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.34-3.79-1.34-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.31 3.1 1.15a10.7 10.7 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.11c0 .3.21.65.78.54A11.2 11.2 0 0 0 12 .8Z" />
+        </svg>
+        View repository
+      </a>
     </Tilt>
   </motion.div>
 );
@@ -82,11 +131,14 @@ const Works = () => {
         <WebClassifier />
       </Suspense>
 
-      <div className="mt-20 flex flex-wrap gap-7">
-        {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} {...project} />
+      <motion.div
+        variants={fadeIn("up", "spring", 0.2, 0.9)}
+        className="mt-20 grid gap-7 md:grid-cols-2 lg:grid-cols-3"
+      >
+        {playlists.map((playlist, index) => (
+          <PlaylistCard key={playlist.url} index={index} {...playlist} />
         ))}
-      </div>
+      </motion.div>
     </>
   );
 };
