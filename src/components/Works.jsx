@@ -131,9 +131,22 @@ const Works = () => {
         <WebClassifier />
       </Suspense>
 
+      <motion.div variants={textVariant()} className="mt-20">
+        <p className={styles.sectionSubText}>Learn with me</p>
+        <h3 className={styles.sectionHeadText}>Free YouTube Courses</h3>
+      </motion.div>
+
+      <motion.p
+        variants={fadeIn("", "", 0.1, 1)}
+        className="mt-3 max-w-3xl text-[17px] leading-[30px] text-secondary"
+      >
+        All of these are my free courses on YouTube, and each one has a lot of projects.
+        Please check out the GitHub repositories.
+      </motion.p>
+
       <motion.div
         variants={fadeIn("up", "spring", 0.2, 0.9)}
-        className="mt-20 grid gap-7 md:grid-cols-2 lg:grid-cols-3"
+        className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3"
       >
         {playlists.map((playlist, index) => (
           <PlaylistCard key={playlist.url} index={index} {...playlist} />
