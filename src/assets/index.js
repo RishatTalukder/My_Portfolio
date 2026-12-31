@@ -24,6 +24,10 @@ import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
 import threejs from "./tech/threejs.svg";
+import numpy from "./tech/numpy.svg";
+import pandas from "./tech/pandas.svg";
+import djangoTech from "./tech/django.svg";
+import fastapi from "./tech/fastapi.svg";
 
 import meta from "./company/meta.png";
 import shopify from "./company/shopify.png";
@@ -64,6 +68,10 @@ export {
   tailwind,
   typescript,
   threejs,
+  numpy,
+  pandas,
+  djangoTech,
+  fastapi,
   meta,
   shopify,
   starbucks,

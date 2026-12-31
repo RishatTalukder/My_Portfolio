@@ -3,30 +3,30 @@ import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { services } from "../constants";
+import { technologies } from "../constants";
 
 import { fadeIn, textVariant } from "../utils/motion";
 
 import { SectionWrapper } from "../hoc";
 
-const ServiceCard = ({ index, title, icon }) => {
+const TechnologyCard = ({ index, name, icon }) => {
   return (
-    <Tilt className="xs:w-[250px] w-full">
+    <Tilt className="w-full xs:w-[170px]">
       <motion.div
         variants={fadeIn("right", "spring", 0.5 * index, 1)}
-        className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
+        className="w-full rounded-[18px] border border-white/10 bg-tertiary p-[1px] shadow-card"
       >
         <div
           options={{
-            max: 45,
-            scale: 1,
+            max: 20,
+            scale: 1.04,
             speed: 450,
           }}
-          className="bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col"
+          className="flex min-h-[150px] flex-col items-center justify-center rounded-[17px] bg-black-200 px-5 py-6"
         >
-          <img src={icon} alt={title} className="w-16 h-16 object-contain" />
-          <h3 className="text-white text-[20px] font-bold text-center mt-5">
-            {title}
+          <img src={icon} alt={name} className="h-14 w-14 object-contain" />
+          <h3 className="mt-4 text-center text-[16px] font-semibold text-white">
+            {name}
           </h3>
         </div>
       </motion.div>
@@ -38,25 +38,20 @@ const About = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introuction</p>
+        <p className={styles.sectionSubText}>Introduction</p>
         <h2 className={styles.sectionHeadText}>Overview</h2>
       </motion.div>
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
-        className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px"
+        className="mt-4 max-w-3xl text-[17px] leading-[30px] text-secondary"
       >
-        I'm a skilled softwere developer with expertise in Python and
-        JavaScript. I'm experienced in building web applications and RESTful
-        APIs using Django, Flask, React JS, Thee JS and Node.js. I'm also
-        experienced in Data-science and Machine-learning. I'm a fast learner and
-        a team player and I have a passion for learning new technologies and
-        building new things. I'm currently looking for a full-time position as a
-        software developer.
+        Serious Talk! Over six years of learning, I've built projects with machine-learning
+        tools, Python frameworks, Node.js, and other development tools.
       </motion.p>
-      <div className="mt-20 flex flex-wrap gap-10">
-        {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
+      <div className="mt-16 flex flex-wrap justify-center gap-5">
+        {technologies.map((technology, index) => (
+          <TechnologyCard key={technology.name} index={index} {...technology} />
         ))}
       </div>
     </>
