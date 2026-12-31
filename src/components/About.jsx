@@ -54,6 +54,12 @@ const About = () => {
           <TechnologyCard key={technology.name} index={index} {...technology} />
         ))}
       </div>
+
+      {/* Spinning technology balls temporarily removed:
+      <motion.p ...>
+        ...
+      </motion.p>
+      <div ...>...</div> */}
     </>
   );
 };
