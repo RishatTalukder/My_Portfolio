@@ -38,9 +38,24 @@ const WebClassifier = () => {
         variants={fadeIn('', '', 0.1, 1)}
         className="mt-3 max-w-3xl text-secondary text-[17px] leading-[30px]"
       >
-        A small neural network trained on MNIST, running directly in your browser. Draw a digit and watch the prediction update in real time. Just flexing without bragging. I wanted to add my Chess Engine but I don't thing the whole model can load in the browser. It's still a work in progress.
-        
+        A small neural network trained on MNIST, running directly in your browser. Draw a digit
+        and watch the prediction update in real time. This is part of another project where I try
+        to generate images from a classification model.
       </motion.p>
+
+      <motion.a
+        variants={fadeIn('', '', 0.15, 1)}
+        href="https://github.com/RishatTalukder/Generation_from_Classifiers"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Open Generation from Classifiers GitHub repository"
+        className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-tertiary px-4 py-2 text-[13px] font-medium text-[#dfd9ff] transition-colors hover:border-[#804dee] hover:text-white"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+          <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.34-3.79-1.34-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.31 3.1 1.15a10.7 10.7 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.11c0 .3.21.65.78.54A11.2 11.2 0 0 0 12 .8Z" />
+        </svg>
+        View classifier project repository
+      </motion.a>
 
       <motion.div
         variants={fadeIn('up', 'spring', 0.2, 1)}
